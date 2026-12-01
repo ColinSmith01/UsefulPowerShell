@@ -1,21 +1,30 @@
 ### 1. Find Active broker if you have HA
+#Quick Replace
+#Finance - Collection name
+#start_banking - Alias
+#Broker1.cho.corp.google.com - Broker
 
 Import-Module RemoteDesktop
 
-$Broker = (Get-RDConnectionBrokerHighAvailability -ConnectionBroker "chorcb02.cho.corp.ryanair.com").ActiveManagementServer
+$Broker = (Get-RDConnectionBrokerHighAvailability -ConnectionBroker "Broker1.cho.corp.google.com").ActiveManagementServer
 
 $Broker
 
 
 ### 2. Find alias name etc for the RemoteApp youre updating or making Finance for example
 
-Get-RDRemoteApp -ConnectionBroker $Broker -CollectionName "You-Need-Your-CollectionName" |
+Get-RDRemoteApp -ConnectionBroker $Broker -CollectionName "Finance" |
     Select-Object Alias, DisplayName, IconPath, IconIndex
 
 
 #### 3. Update the Icon 
 
-Set-RDRemoteApp -ConnectionBroker $Broker -CollectionName "Finance" -Alias "start_banking" -IconPath "C:\Program Files (x86)\BANKING\ARPPRODUCTICON.exe" -IconIndex 0
+Set-RDRemoteApp `
+    -ConnectionBroker 'chorcb01.cho.corp.ryanair.com' `
+    -CollectionName 'Finance' ` #Collection is Finanace or whatever
+    -Alias 'start_banking' ` #alias of the RemoteApp
+    -IconPath 'C:\Program Files (x86)\EUROCONTROL\NM Applications\start_banking-rds.ico' `
+    -IconIndex 0
 
 ### 4. Confirm update of Image working 
 
