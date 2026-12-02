@@ -18,7 +18,7 @@ Get-RDRemoteApp -ConnectionBroker $Broker -CollectionName "Finance" |
 
 
 #### 3. Update the Icon 
-
+Import-Module RemoteDesktop
 Set-RDRemoteApp `
     -ConnectionBroker 'chorcb01.cho.corp.ryanair.com' `
     -CollectionName 'Finance' ` #Collection is Finanace or whatever
